@@ -1,6 +1,7 @@
 import Board from './components/scene/Board';
 import Hud from './components/Hud';
 import Menu from './components/Menu';
+import Footer from './components/footer'
 import { btn } from './components/ui';
 import { useCollapsi } from './game/store';
 
@@ -41,7 +42,7 @@ export default function App() {
 
   return (
     <div className="h-dvh w-full bg-linear-to-b from-Sky-Up to-Sky-Down text-slate-100">
-      {screen === 'menu' && <Menu />}
+      {screen === 'menu' && <Menu /> }
       {screen === 'rules' && <Rules />}
       {screen === 'game' && (
         <div className="relative h-full w-full">
@@ -49,10 +50,6 @@ export default function App() {
           <Hud />
         </div>
       )}
-      <footer className="flex flex-col bg-Sky-Down w-full text-center text-slate-800 gap-2">
-        <p>Idea original de <span className="font-bold text-blue-800 hover:text-cyan-900 transition-colors duration-300">Mark S. Ball</span></p>
-        <p>Creado por <a target="_blank" href="https://gaston-gomez1997.netlify.app" className="font-bold text-blue-800 hover:text-cyan-900 transition-colors duration-300">Gastón Gómez</a></p>
-      </footer>
     </div>
   );
 }

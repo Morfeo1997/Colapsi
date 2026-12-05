@@ -1,6 +1,7 @@
 import { useCollapsi, selectMovesLeft, selectCanConfirm, stepsOf } from '../game/store';
 import { btn } from './ui';
 import { toggleMute, useMuted } from '../game/audio';
+import { Volume2, VolumeOff } from 'lucide-react';
 
 type Tone = 'blue' | 'red';
 
@@ -84,6 +85,7 @@ export default function Hud() {
         </div>
 
         <ScoreBadge tone="red" score={score[1]} active={!over && game.turn === 1} />
+        <VolumeOff />
       </div>
 
       {/* Inferior: ayuda y controles */}
