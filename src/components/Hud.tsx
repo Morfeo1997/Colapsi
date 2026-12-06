@@ -85,18 +85,17 @@ export default function Hud() {
         </div>
 
         <ScoreBadge tone="red" score={score[1]} active={!over && game.turn === 1} />
-        <VolumeOff />
       </div>
 
       {/* Inferior: ayuda y controles */}
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4">
-        <p className="h-5 text-sm text-slate-300">{hint}</p>
+        
         <div className="flex items-center justify-center gap-3">
           <button className={`${btn} bg-slate-700 hover:bg-slate-600`} onClick={backToMenu}>
             Menú
           </button>
           <button className={`${btn} bg-slate-700 hover:bg-slate-600`} onClick={toggleMute}>
-            {muted ? 'Sonido: no' : 'Sonido: sí'}
+            {muted ? <VolumeOff /> : <Volume2 />}
           </button>
           <button
             className={`${btn} bg-amber-600 hover:bg-amber-500`}
