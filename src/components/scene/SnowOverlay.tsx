@@ -19,69 +19,114 @@ const SNOWFLAKE_DATA_URL = `data:image/svg+xml;utf8,${encodeURIComponent(SNOWFLA
 
 interface SnowOverlayProps {
   count?: number;
-  stopAtRatio?: number; // Ej: 0.75 para detenerse al 75% del alto
+  stopAtRatio?: number;
 }
 
 export function SnowOverlay({ count = 45, stopAtRatio = 0.8 }: SnowOverlayProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const sizeRef = useRef({ width: 0, height: 0 });
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    const ctx = gsap.context(() => {
-      const flakes = gsap.utils.toArray<HTMLImageElement>(".snow-flake");
-      const height = container.clientHeight || window.innerHeight;
-      const width = container.clientWidth || window.innerWidth;
-      const endY = height * stopAtRatio;
+    let ctx: gsap.Context | null = null;
 
-      const animateFlake = (flake: HTMLImageElement, isInitial = false) => {
-        const scale = gsap.utils.random(1, 2.5, 0.5); // Múltiplos enteros o escalas suaves
-        const startX = gsap.utils.random(-20, width + 20);
-        const driftX = gsap.utils.random(-35, 35);
-        const duration = gsap.utils.random(9, 18); // Caída lenta
-        const startY = isInitial ? gsap.utils.random(-20, endY * 0.8) : -16;
+    const getDistributedX = (index: number, total: number, width: number) => {
+      const safeTotal = Math.max(total, 1);
+      const slotWidth = width / safeTotal;
+      const centerX = (index + 0.5) * slotWidth;
+      const jitter = gsap.utils.random(-slotWidth * 0.45, slotWidth * 0.45);
+      return gsap.utils.clamp(8, Math.max(width - 16, 8), centerX + jitter);
+    };
 
-        gsap.set(flake, {
-          x: startX,
-          y: startY,
-          scale,
-          opacity: gsap.utils.random(0.45, 0.95),
-          force3D: true,
-        });
+    const startAnimation = (width: number, height: number) => {
+      ctx?.revert();
 
-        const tl = gsap.timeline({
-          onComplete: () => animateFlake(flake, false),
-        });
+      ctx = gsap.context(() => {
+        const flakes = gsap.utils.toArray<HTMLImageElement>(".snow-flake");
+        const endY = height * stopAtRatio;
 
-        // Caída principal hasta cerca del punto de corte
-        tl.to(flake, {
-          y: endY,
-          x: startX + driftX,
-          duration,
-          ease: "none",
-        });
+        const animateFlake = (flake: HTMLImageElement, index: number, isInitial = false) => {
+          const currentWidth = sizeRef.current.width || width;
+          const currentHeight = sizeRef.current.height || height;
+          const currentEndY = currentHeight * stopAtRatio;
 
-        // Desvanecimiento suave justo antes de llegar al límite
-        tl.to(
-          flake,
-          {
-            opacity: 0,
-            duration: 1.2,
-            ease: "power1.out",
-          },
-          `-=${Math.min(1.5, duration * 0.15)}`
-        );
+          const scale = gsap.utils.random(1, 2.5, 0.5);
+          const startX = getDistributedX(index, flakes.length, currentWidth);
+          const driftX = gsap.utils.random(-24, 24);
+          const duration = gsap.utils.random(9, 18);
+          const startY = isInitial ? gsap.utils.random(-16, currentEndY * 0.8) : -16;
 
-        if (isInitial) {
-          tl.progress(gsap.utils.random(0, 0.7));
+          gsap.set(flake, {
+            x: startX,
+            y: startY,
+            scale,
+            opacity: gsap.utils.random(0.45, 0.95),
+            force3D: true,
+          });
+
+          const tl = gsap.timeline({
+            onComplete: () => animateFlake(flake, index, false),
+          });
+
+          tl.to(flake, {
+            y: currentEndY,
+            x: startX + driftX,
+            duration,
+            ease: "none",
+          });
+
+          tl.to(
+            flake,
+            {
+              opacity: 0,
+              duration: 1.2,
+              ease: "power1.out",
+            },
+            `-=${Math.min(1.5, duration * 0.15)}`
+          );
+
+          if (isInitial) {
+            tl.progress(gsap.utils.random(0, 0.7));
+          }
+        };
+
+        flakes.forEach((flake, index) => animateFlake(flake, index, true));
+      }, containerRef);
+    };
+
+    const updateSize = (newWidth: number, newHeight: number, forceRestart = false) => {
+      const prevWidth = sizeRef.current.width;
+      sizeRef.current = { width: newWidth, height: newHeight };
+
+      if (!ctx || forceRestart || Math.abs(newWidth - prevWidth) > 120) {
+        startAnimation(newWidth, newHeight);
+      }
+    };
+
+    const rect = container.getBoundingClientRect();
+    updateSize(
+      rect.width || window.innerWidth,
+      rect.height || window.innerHeight,
+      true
+    );
+
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const { width, height } = entry.contentRect;
+        if (width > 0 && height > 0) {
+          updateSize(width, height, false);
         }
-      };
+      }
+    });
 
-      flakes.forEach((flake) => animateFlake(flake, true));
-    }, containerRef);
+    observer.observe(container);
 
-    return () => ctx.revert();
+    return () => {
+      observer.disconnect();
+      ctx?.revert();
+    };
   }, [count, stopAtRatio]);
 
   return (
