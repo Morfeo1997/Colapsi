@@ -20,15 +20,19 @@ const SNOWFLAKE_DATA_URL = `data:image/svg+xml;utf8,${encodeURIComponent(SNOWFLA
 interface SnowOverlayProps {
   count?: number;
   stopAtRatio?: number;
+  /** Clases del fondo. Por defecto el cielo celeste original. */
+  className?: string;
 }
 
-export function SnowOverlay({ count = 45, stopAtRatio = 0.8 }: SnowOverlayProps) {
+export function SnowOverlay({ count = 45, stopAtRatio = 0.8, className = "bg-sky-200" }: SnowOverlayProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const sizeRef = useRef({ width: 0, height: 0 });
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+    // Accesibilidad: sin animación si el sistema pide reducir el movimiento.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let ctx: gsap.Context | null = null;
 
@@ -45,7 +49,6 @@ export function SnowOverlay({ count = 45, stopAtRatio = 0.8 }: SnowOverlayProps)
 
       ctx = gsap.context(() => {
         const flakes = gsap.utils.toArray<HTMLImageElement>(".snow-flake");
-        const endY = height * stopAtRatio;
 
         const animateFlake = (flake: HTMLImageElement, index: number, isInitial = false) => {
           const currentWidth = sizeRef.current.width || width;
@@ -132,7 +135,7 @@ export function SnowOverlay({ count = 45, stopAtRatio = 0.8 }: SnowOverlayProps)
   return (
     <div
       ref={containerRef}
-      className="pointer-events-none fixed inset-0 overflow-hidden bg-sky-200"
+      className={`pointer-events-none fixed inset-0 z-0 overflow-hidden ${className}`}
       aria-hidden="true"
     >
       {Array.from({ length: count }).map((_, index) => (
@@ -142,7 +145,7 @@ export function SnowOverlay({ count = 45, stopAtRatio = 0.8 }: SnowOverlayProps)
           alt=""
           width={8}
           height={8}
-          className="snow-flake absolute top-0 left-0 will-change-transform"
+          className="snow-flake absolute top-0 left-0 opacity-0 will-change-transform motion-reduce:hidden"
           style={{ imageRendering: "pixelated" }}
         />
       ))}

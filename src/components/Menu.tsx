@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useCollapsi, type Difficulty } from '../game/store';
 import { btn } from './ui';
+import { SnowOverlay } from './SnowOverlay';
 
 // Decoración: mini tablero 4x4 con las dos casillas de jugador resaltadas.
 const DECOR = [1, 3, 2, 1, 4, 1, 3, 2, 2, 3, 1, 4, 1, 2, 3, 1];
@@ -84,7 +85,9 @@ export default function Menu() {
   const [pickingDifficulty, setPickingDifficulty] = useState(false);
 
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-4 p-6">
+    <>
+      <SnowOverlay />
+      <div className="relative z-10 flex h-full flex-col items-center justify-center gap-4 p-6">
       <DecorBoard />
       <h1 className="mb-6 text-5xl font-extrabold tracking-tight">
         <span className="text-blue-500">Col</span>
@@ -105,10 +108,11 @@ export default function Menu() {
       </button>
 
       {pickingDifficulty && <DifficultyModal onClose={() => setPickingDifficulty(false)} />}
-        <footer className="flex flex-col bg-Sky-Down w-full text-center text-slate-800 gap-2">
+      <footer className="flex flex-col  w-full text-center text-slate-800 gap-2">
         <p>Idea original de <span className="font-bold text-blue-800 hover:text-cyan-900 transition-colors duration-300">Mark S. Ball</span></p>
         <p>Creado por <a target="_blank" href="https://gaston-gomez1997.netlify.app" className="font-bold text-blue-800 hover:text-cyan-900 transition-colors duration-300">Gastón Gómez</a></p>
       </footer>
-    </div>
+      </div>
+    </>
   );
 }
