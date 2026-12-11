@@ -1,7 +1,6 @@
 import Board from './components/scene/Board';
 import Hud from './components/Hud';
 import Menu from './components/Menu';
-import Footer from './components/footer'
 import { btn } from './components/ui';
 import { useCollapsi } from './game/store';
 

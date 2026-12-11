@@ -62,7 +62,7 @@ export default function Hud() {
   const turnTone: Tone = game.turn === 0 ? 'blue' : 'red';
   const aiTurn = mode === 'ai' && game.turn === 1;
   const locked = over || aiTurn || aiThinking;
-
+{/*
   const hint = over
     ? ''
     : aiTurn || aiThinking
@@ -70,6 +70,7 @@ export default function Hud() {
       : canConfirm
         ? 'Pulsa Confirmar para mover'
         : 'Toca la siguiente casilla';
+   */}
 
   return (
     <>
