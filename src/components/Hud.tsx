@@ -1,7 +1,7 @@
 import { useCollapsi, selectMovesLeft, selectCanConfirm, stepsOf } from '../game/store';
-import { btn } from './ui';
+import { btn, btnGame } from './ui';
 import { toggleMute, useMuted } from '../game/audio';
-import { Volume2, VolumeOff } from 'lucide-react';
+import { Volume2, VolumeOff, Undo, Check, Menu } from 'lucide-react';
 
 type Tone = 'blue' | 'red';
 
@@ -92,25 +92,25 @@ export default function Hud() {
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4">
         
         <div className="flex items-center justify-center gap-3">
-          <button className={`${btn} bg-slate-700 hover:bg-slate-600`} onClick={backToMenu}>
-            Menú
+          <button className={`${btnGame} bg-slate-700 border-slate-200 hover:bg-slate-600`} onClick={backToMenu}>
+            <Menu />
           </button>
-          <button className={`${btn} bg-slate-700 hover:bg-slate-600`} onClick={toggleMute}>
+          <button className={`${btnGame} bg-slate-700 border-slate-200 hover:bg-slate-600`} onClick={toggleMute}>
             {muted ? <VolumeOff /> : <Volume2 />}
           </button>
           <button
-            className={`${btn} bg-amber-600 hover:bg-amber-500`}
+            className={`${btnGame} bg-amber-600 border-amber-200 hover:bg-amber-500`}
             disabled={locked || path.length === 0}
             onClick={undo}
           >
-            Deshacer
+            <Undo />
           </button>
           <button
-            className={`${btn} bg-green-600 hover:bg-green-500`}
+            className={`${btnGame} bg-green-600 border-green-200 hover:bg-green-500`}
             disabled={locked || !canConfirm}
             onClick={confirm}
           >
-            Confirmar
+            <Check />
           </button>
         </div>
       </div>
