@@ -24,7 +24,7 @@ interface SnowOverlayProps {
   className?: string;
 }
 
-export function SnowOverlay({ count = 45, stopAtRatio = 0.8, className = "bg-sky-200" }: SnowOverlayProps) {
+export function SnowOverlay({ count = 45, stopAtRatio = 0.9, className = "bg-sky-200" }: SnowOverlayProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const sizeRef = useRef({ width: 0, height: 0 });
 

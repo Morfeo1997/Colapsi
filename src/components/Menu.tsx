@@ -109,8 +109,8 @@ export default function Menu() {
 
       {pickingDifficulty && <DifficultyModal onClose={() => setPickingDifficulty(false)} />}
       <footer className="flex flex-col  w-full text-center text-slate-800 gap-2">
-        <p>Idea original de <span className="font-bold text-blue-800 hover:text-cyan-900 transition-colors duration-300">Mark S. Ball</span></p>
-        <p>Creado por <a target="_blank" href="https://gaston-gomez1997.netlify.app" className="font-bold text-blue-800 hover:text-cyan-900 transition-colors duration-300">Gastón Gómez</a></p>
+        <p>Idea original de <a target="_blank" href="https://www.youtube.com/watch?v=FgHkYEFGCXI" className="font-bold text-blue-800 hover:text-cyan-900 transition-colors duration-300">Mark S. Ball</a></p>
+        <p>Desarrollado por <a target="_blank" href="https://gaston-gomez1997.netlify.app" className="font-bold text-blue-800 hover:text-cyan-900 transition-colors duration-300">Gastón Gómez</a></p>
       </footer>
       </div>
     </>
