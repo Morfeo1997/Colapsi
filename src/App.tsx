@@ -21,8 +21,8 @@ function Rules() {
   ];
   return (
     <div className="mx-auto flex h-full max-w-lg flex-col gap-4 overflow-y-auto p-6">
-      <h2 className="text-3xl font-bold">Reglas</h2>
-      <ul className="list-disc space-y-2 pl-5 text-slate-300">
+      <h2 className="text-3xl font-bold text-slate-900">Reglas</h2>
+      <ul className="list-disc space-y-2 pl-5 text-slate-900">
         {rules.map((r) => (
           <li key={r}>{r}</li>
         ))}
