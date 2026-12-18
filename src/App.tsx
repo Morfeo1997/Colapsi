@@ -27,7 +27,7 @@ function Rules() {
           <li key={r}>{r}</li>
         ))}
       </ul>
-      <button className={`${btn} mt-2 bg-slate-700 hover:bg-slate-600`} onClick={() => goTo('menu')}>
+      <button className={`${btn} mt-2 border-slate-900 bg-slate-700 hover:bg-slate-600`} onClick={() => goTo('menu')}>
         Volver
       </button>
     </div>

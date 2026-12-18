@@ -135,10 +135,10 @@ export default function Hud() {
               <span className="text-red-400">{score[1]}</span>
             </p>
             <div className="flex flex-col gap-3">
-              <button className={`${btn} bg-green-600 hover:bg-green-500`} onClick={nextRound}>
+              <button className={`${btn} border-green-900 bg-green-600 hover:bg-green-500`} onClick={nextRound}>
                 Siguiente partida
               </button>
-              <button className={`${btn} bg-slate-700 hover:bg-slate-600`} onClick={backToMenu}>
+              <button className={`${btn} border-slate-900 bg-slate-700 hover:bg-slate-600`} onClick={backToMenu}>
                 Menú
               </button>
             </div>

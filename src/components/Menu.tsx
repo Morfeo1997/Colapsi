@@ -61,7 +61,7 @@ function DifficultyModal({ onClose }: { onClose: () => void }) {
           {LEVELS.map((l) => (
             <button
               key={l.id}
-              className={`${btn} bg-slate-700 text-left hover:bg-slate-600 ${
+              className={`${btn} border-slate-900 bg-slate-700 text-left hover:bg-slate-600 ${
                 l.id === current ? 'ring-2 ring-blue-400' : ''
               }`}
               onClick={() => startGame('ai', l.id)}
@@ -70,7 +70,7 @@ function DifficultyModal({ onClose }: { onClose: () => void }) {
               <span className="block text-xs font-normal text-slate-400">{l.desc}</span>
             </button>
           ))}
-          <button className="mt-1 text-sm text-slate-400 hover:text-slate-200" onClick={onClose}>
+          <button className="mt-1 cursor-pointer text-sm text-slate-400 transition-colors hover:text-slate-100 duration-300" onClick={onClose}>
             Cancelar
           </button>
         </div>
@@ -95,15 +95,15 @@ export default function Menu() {
       </h1>
 
       <button
-        className={`${btn} w-72 bg-blue-600 hover:bg-blue-500`}
+        className={`${btn} w-72 border-blue-900 bg-blue-600 hover:bg-blue-500`}
         onClick={() => setPickingDifficulty(true)}
       >
         Jugador vs IA
       </button>
-      <button className={`${btn} w-72 bg-red-600 hover:bg-red-500`} onClick={() => startGame('pvp')}>
+      <button className={`${btn} w-72 border-red-900 bg-red-600 hover:bg-red-500`} onClick={() => startGame('pvp')}>
         Jugador vs Jugador
       </button>
-      <button className={`${btn} w-72 bg-slate-700 hover:bg-slate-600`} onClick={() => goTo('rules')}>
+      <button className={`${btn} w-72 border-slate-900 bg-slate-700 hover:bg-slate-600`} onClick={() => goTo('rules')}>
         Reglas
       </button>
 
